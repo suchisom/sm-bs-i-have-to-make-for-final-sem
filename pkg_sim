@@ -1,0 +1,67 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2009.vpi";
+S_0x619f5c3df0e0 .scope package, "$unit" "$unit" 2 1;
+ .timescale 0 0;
+S_0x619f5c3df290 .scope package, "ucie_sb_pkg" "ucie_sb_pkg" 3 1;
+ .timescale 0 0;
+P_0x619f5c3e2f60 .param/l "DEFAULT_MAX_CREDITS" 0 3 16, +C4<00000000000000000000000000010000>;
+P_0x619f5c3e2fa0 .param/l "SB_CRC_WIDTH" 0 3 9, +C4<00000000000000000000000000010000>;
+P_0x619f5c3e2fe0 .param/l "SB_FLIT_WIDTH" 0 3 8, +C4<00000000000000000000000001000000>;
+P_0x619f5c3e3020 .param/l "SB_MSG_INFO_W" 0 3 13, +C4<00000000000000000000000000100000>;
+P_0x619f5c3e3060 .param/l "SB_NODE_ID_W" 0 3 11, +C4<00000000000000000000000000000011>;
+P_0x619f5c3e30a0 .param/l "SB_OPCODE_WIDTH" 0 3 10, +C4<00000000000000000000000000000101>;
+P_0x619f5c3e30e0 .param/l "SB_TAG_W" 0 3 12, +C4<00000000000000000000000000000101>;
+enum0x619f5c3c8ca0 .enum4 (5)
+   "SB_OP_MEM_RD_32" 5'b00000,
+   "SB_OP_MEM_WR_32" 5'b00001,
+   "SB_OP_MEM_RD_64" 5'b01000,
+   "SB_OP_MEM_WR_64" 5'b01001,
+   "SB_OP_CFG_RD_32" 5'b00100,
+   "SB_OP_CFG_WR_32" 5'b00101,
+   "SB_OP_CFG_RD_64" 5'b01100,
+   "SB_OP_CFG_WR_64" 5'b01101,
+   "SB_OP_COMP" 5'b00010,
+   "SB_OP_COMP_D_32" 5'b01010,
+   "SB_OP_COMP_D_64" 5'b11001,
+   "SB_OP_MSG_NODATA" 5'b00011,
+   "SB_OP_MSG_D_32" 5'b01011,
+   "SB_OP_MSG_D_64" 5'b11011,
+   "SB_OP_MGMT_NODATA" 5'b10111,
+   "SB_OP_MGMT_DATA" 5'b11000
+ ;
+S_0x619f5c3e3350 .scope module, "tb_pkg_test" "tb_pkg_test" 4 1;
+ .timescale 0 0;
+v0x619f5c3e34e0_0 .var "my_header", 63 0;
+    .scope S_0x619f5c3e3350;
+T_0 ;
+    %vpi_call/w 4 9 "$display", "--- Testing UCIe Package Definitions ---" {0 0 0};
+    %vpi_call/w 4 10 "$display", "Default Max Credits : %0d", P_0x619f5c3e2f60 {0 0 0};
+    %vpi_call/w 4 11 "$display", "Mem Read 32 Opcode  : %b", 5'b00000 {0 0 0};
+    %pushi/vec4 13, 0, 5;
+    %ix/load 4, 43, 0;
+    %flag_set/imm 4, 0;
+    %store/vec4 v0x619f5c3e34e0_0, 4, 5;
+    %pushi/vec4 31, 0, 5;
+    %ix/load 4, 32, 0;
+    %flag_set/imm 4, 0;
+    %store/vec4 v0x619f5c3e34e0_0, 4, 5;
+    %vpi_call/w 4 17 "$display", "Config Write 64 Opcode: %b", &PV<v0x619f5c3e34e0_0, 43, 5> {0 0 0};
+    %vpi_call/w 4 18 "$display", "Transaction Tag       : %h", &PV<v0x619f5c3e34e0_0, 32, 5> {0 0 0};
+    %vpi_call/w 4 20 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "-";
+    "ucie_sb_pkg.sv";
+    "tb_pkg_test.sv";
